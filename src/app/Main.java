@@ -3,10 +3,13 @@ package app;
 import domain.*;
 import infra.SplittableRandomGenerator;
 import ui.SwingHistogramPanel;
+import util.ConsoleUtils;     // <-- import
 
 import javax.swing.*;
 import java.util.List;
 import java.util.Scanner;
+
+import static util.ConsoleUtils.lerInt;
 
 public class Main {
 
@@ -62,17 +65,5 @@ public class Main {
             f.setLocationRelativeTo(null);
             f.setVisible(true);
         });
-    }
-
-    private static int lerInt(Scanner in, String prompt) {
-        while (true) {
-            System.out.print(prompt);
-            String linha = in.nextLine().trim();
-            try {
-                return Integer.parseInt(linha);
-            } catch (NumberFormatException e) {
-                System.out.println("Valor inválido. Digite um inteiro.");
-            }
-        }
     }
 }
